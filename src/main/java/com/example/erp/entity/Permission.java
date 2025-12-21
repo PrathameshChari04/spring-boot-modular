@@ -21,18 +21,18 @@ public class Permission {
     private Long id;
 
     // Logical resource: "CLIENT", "CONTRACT", "SERVICE", "INVOICE", etc.
-    @Column(nullable = false, length = 64)
+    @Column(name = "PERMISSION_RESOURCE",nullable = false, length = 64)
     private String resource;
 
     // Operation: "READ", "CREATE", "UPDATE", "DELETE", "APPROVE", etc.
-    @Column(nullable = false, length = 64)
+    @Column(name = "PERMISSION_ACTION",nullable = false, length = 64)
     private String action;
 
     // Unique name for convenience: e.g. "CLIENT_READ", "CONTRACT_APPROVE"
-    @Column(nullable = false, unique = true, length = 128)
+    @Column(name = "PERMISSION_NAME",nullable = false, unique = true, length = 128)
     private String name;
 
-    @Column(length = 256)
+    @Column(name = "PERMISSION_DESCRIPTION",nullable = false,length = 256)
     private String description;
 
     @ManyToMany(mappedBy = "permissions")

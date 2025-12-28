@@ -11,5 +11,4 @@ import com.example.erp.entity.ClientPOLine;
 public interface ClientPOLineRepository
         extends JpaRepository<ClientPOLine, Long> {
 
-    List<ClientPOLine> findByClientPOId(Long clientPOId);
 }

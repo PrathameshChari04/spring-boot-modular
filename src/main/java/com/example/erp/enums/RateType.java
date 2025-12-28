@@ -1,7 +1,8 @@
 package com.example.erp.enums;
 
 public enum RateType {
-    HOURLY,
-    MONTHLY,
-    UNIT
+    FIXED,
+    ARREAR,
+    PROGRESSIVE_SLAB,
+    TIMESHEET
 }

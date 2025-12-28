@@ -1,41 +1,35 @@
 package com.example.erp.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.erp.dto.CreatePORequest;
+import com.example.erp.dto.ClientPORequestDTO;
+import com.example.erp.dto.ClientPOResponseDTO;
 import com.example.erp.service.ClientPOService;
 
 @RestController
 @RequestMapping("/api/client-pos")
 public class ClientPOController {
 
-    private final ClientPOService poService;
+    private final ClientPOService clientPOService;
 
-    public ClientPOController(ClientPOService poService) {
-        this.poService = poService;
+    public ClientPOController(ClientPOService clientPOService) {
+        this.clientPOService = clientPOService;
     }
 
     @PostMapping
-    public ResponseEntity<Long> createPO(
-            @RequestBody CreatePORequest request
-    ) {
-        return ResponseEntity.ok(poService.createPO(request));
+    public ResponseEntity<ClientPOResponseDTO> createPO(
+            @RequestBody ClientPORequestDTO request) {
+        return ResponseEntity.ok(clientPOService.createPO(request));
     }
 
-    @PostMapping("/{id}/submit")
-    public ResponseEntity<Void> submit(@PathVariable Long id) {
-        poService.submitPO(id);
-        return ResponseEntity.ok().build();
-    }
-
-    @PostMapping("/{id}/approve")
-    public ResponseEntity<Void> approve(@PathVariable Long id) {
-        poService.approvePO(id);
-        return ResponseEntity.ok().build();
+    @GetMapping("/{id}")
+    public ResponseEntity<ClientPOResponseDTO> getPO(@PathVariable Long id) {
+        return ResponseEntity.ok(clientPOService.getPO(id));
     }
 }

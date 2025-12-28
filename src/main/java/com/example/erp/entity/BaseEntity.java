@@ -9,7 +9,11 @@ import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
+import lombok.Getter;
+import lombok.Setter;
 
+@Setter
+@Getter
 @MappedSuperclass
 public abstract class BaseEntity {
 
@@ -34,4 +38,6 @@ public abstract class BaseEntity {
         this.updatedAt = OffsetDateTime.now(ZoneOffset.UTC);
         this.updatedBy = AuditContext.getCurrentUser();
     }
+
+
 }

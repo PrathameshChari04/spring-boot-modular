@@ -21,14 +21,16 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
 @Table(name = "client_po_master")
 @Entity
-public class ClientPOMaster extends BaseEntity {
+public class ClientPOMaster{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -62,17 +64,36 @@ public class ClientPOMaster extends BaseEntity {
     private POStatus poStatus;
 
     @OneToMany(
-        mappedBy = "clientPO",
+        mappedBy = "clientPOMaster",
         cascade = CascadeType.ALL,
         orphanRemoval = true
     )
-    private List<ClientPOLine> lines = new ArrayList<>();
+    private List<ClientPOLine> poLines = new ArrayList<>();
 
     public void addLine(ClientPOLine line) {
-        line.setClientPO(this);
-        this.lines.add(line);
+        poLines.add(line);
+        line.setClientPOMaster(this);
     }
-
     
+    public ClientPOMaster(
+        String clientPONumber,
+        Long clientId,
+        POType poType,
+        LocalDate poDate,
+        LocalDate validFrom,
+        LocalDate validTo,
+        POStatus poStatus
+) {
+    this.clientPONumber = clientPONumber;
+    this.clientId = clientId;
+    this.poType = poType;
+    this.poDate = poDate;
+    this.validFrom = validFrom;
+    this.validTo = validTo;
+    this.poStatus = poStatus;
+}
+
+public ClientPOMaster(){}
+
     
 }
